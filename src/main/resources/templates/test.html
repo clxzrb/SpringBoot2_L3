@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<h1>测试页面</h1>
+	
+	<!--不转义-->
+	<div th:text="${msg}"></div>
+	<!--读取了h1标签-->
+	<div th:utext="${msg}"></div>
+	
+	<!--遍历数据-->
+	<h4 th:each="user :${users}" th:text="${user}"></h4>
+	<h4>
+		<!--行内写法 -->
+		<span th:each="user:${users}">[[${user}]]</span>
+	</h4>
+</body>
+</html>

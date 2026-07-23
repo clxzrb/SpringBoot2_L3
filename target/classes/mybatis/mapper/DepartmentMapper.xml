@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 完整的接口包名 -->
+<mapper namespace="com.edu.seiryo.mapper.DepartmentMapper">
+
+    <select id="getDepartments" resultType="com.edu.seiryo.entity.Department">
+        select id, department_name departmentName from department
+    </select>
+
+    <select id="getDepartment" resultType="com.edu.seiryo.entity.Department">
+        select id, department_name departmentName from department where id = #{id}
+    </select>
+</mapper>

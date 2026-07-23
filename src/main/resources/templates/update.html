@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<form th:action="@{/updateEmp}" method="post">
+	    <input type="hidden" name="id" th:value="${emp.id}">
+	    <div class="form-group">
+	        <label>姓名</label>
+	        <input name="lastName" class="form-control" th:value="${emp.lastName}" required>
+	    </div>
+	    <div class="form-group">
+	        <label>邮箱</label>
+	        <input name="email" class="form-control" th:value="${emp.email}" required>
+	    </div>
+	    <div class="form-group">
+	        <label>性别</label>
+	        <input type="radio" name="gender" value="1" th:checked="${emp.gender==1}">男
+	        <input type="radio" name="gender" value="0" th:checked="${emp.gender==0}">女
+	    </div>
+	    <div class="form-group">
+	        <label>部门</label>
+	        <select name="department" class="form-control">
+	            <option th:each="dept:${departments}" th:value="${dept.id}" 
+	                    th:text="${dept.departmentName}"
+	                    th:selected="${dept.id == emp.department}"></option>
+	        </select>
+	    </div>
+	    <div class="form-group">
+	        <label>生日(yyyy-MM-dd)</label>
+	        <input name="birth" class="form-control" th:value="${#dates.format(emp.birth,'yyyy-MM-dd')}" required>
+	    </div>
+	    <button type="submit" class="btn btn-primary">修改</button>
+	</form>
+</body>
+</html>

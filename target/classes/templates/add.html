@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>新增员工</title>
+    <link th:href="@{asserts/css/bootstrap.min.css}" rel="stylesheet">
+    <link th:href="@{asserts/css/dashboard.css}" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0">
+        <a class="navbar-brand col-sm-3 col-md-2 mr-0" href="#">员工管理系统</a>
+        <ul class="navbar-nav px-3">
+            <li class="nav-item text-nowrap">
+                <a class="nav-link" th:href="@{/user/logout}">退出</a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <nav class="col-md-2 d-none d-md-block bg-light sidebar">
+                <div class="sidebar-sticky">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/}">首页</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" th:href="@{/emps}">员工管理</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main role="main" class="col-md-9 ml-sm-auto col-lg-10 pt-3 px-4">
+                <h2>新增员工</h2>
+                <form th:action="@{/emp}" method="post" class="mt-4">
+                    <div class="form-group">
+                        <label>姓名</label>
+                        <input name="lastName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>邮箱</label>
+                        <input name="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>性别</label><br>
+                        <input type="radio" name="gender" value="1" checked> 男
+                        <input type="radio" name="gender" value="0"> 女
+                    </div>
+                    <div class="form-group">
+                        <label>部门</label>
+                        <select name="department" class="form-control">
+                            <option th:each="dept : ${departments}" 
+                                    th:value="${dept.id}" 
+                                    th:text="${dept.departmentName}"></option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>生日</label>
+                        <input name="birth" class="form-control" type="date" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                    <a th:href="@{/emps}" class="btn btn-secondary">返回</a>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script th:src="@{asserts/js/jquery-3.2.1.slim.min.js}"></script>
+    <script th:src="@{asserts/js/bootstrap.min.js}"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.edu.seiryo.mapper.EmployeeMapper">
+
+    <!-- 员工基础结果映射 -->
+    <resultMap id="EmployeeBaseMap" type="com.edu.seiryo.entity.Employee">
+        <id column="id" property="id" jdbcType="NUMERIC"/>
+        <result column="last_name" property="lastName" jdbcType="VARCHAR"/>
+        <result column="email" property="email" jdbcType="VARCHAR"/>
+        <result column="gender" property="gender" jdbcType="NUMERIC"/>
+        <result column="department" property="department" jdbcType="NUMERIC"/>
+        <result column="birth" property="birth" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <!-- 员工+关联部门完整映射 多对一Department对象 -->
+    <resultMap id="EmployeeWithDeptMap" type="com.edu.seiryo.entity.Employee" extends="EmployeeBaseMap">
+        <association property="eDepartment" javaType="com.edu.seiryo.entity.Department">
+            <id column="d_id" property="id" jdbcType="NUMERIC"/>
+            <result column="d_department_name" property="departmentName" jdbcType="VARCHAR"/>
+        </association>
+    </resultMap>
+
+    <!-- 查询所有员工，左连接部门表 -->
+    <select id="getEmployees" resultMap="EmployeeWithDeptMap">
+        SELECT
+            e.id,
+            e.last_name,
+            e.email,
+            e.gender,
+            e.department,
+            e.birth,
+            d.id AS d_id,
+            d.department_name AS d_department_name
+        FROM employee e
+        LEFT JOIN department d
+        ON e.department = d.id
+    </select>
+
+    <!-- 新增员工 Oracle依靠序列触发器自动生成id -->
+    <insert id="addEmployee" parameterType="com.edu.seiryo.entity.Employee">
+        INSERT INTO employee (last_name, email, gender, department, birth)
+        VALUES (
+            #{lastName, jdbcType=VARCHAR},
+            #{email, jdbcType=VARCHAR},
+            #{gender, jdbcType=NUMERIC},
+            #{department, jdbcType=NUMERIC},
+            #{birth, jdbcType=TIMESTAMP}
+        )
+    </insert>
+
+    <!-- 根据id查询单个员工  -->
+    <select id="getEmployee" resultMap="EmployeeWithDeptMap">
+        SELECT
+            e.id,
+            e.last_name,
+            e.email,
+            e.gender,
+            e.department,
+            e.birth,
+            d.id AS d_id,
+            d.department_name AS d_department_name
+        FROM employee e
+        LEFT JOIN department d
+        ON e.department = d.id
+        WHERE e.id = #{id, jdbcType=NUMERIC}
+    </select>
+
+    <!-- 根据id删除员工 -->
+    <delete id="deleteEmployee" parameterType="Integer">
+        DELETE FROM employee WHERE id = #{id, jdbcType=NUMERIC}
+    </delete>
+
+    <!-- 仅修改员工姓名 -->
+    <update id="updateEmployee">
+        UPDATE employee
+        SET last_name = #{lastName, jdbcType=VARCHAR}
+        WHERE id = #{id, jdbcType=NUMERIC}
+    </update>
+
+    <!-- 全字段更新员工信息  -->
+    <update id="updateEmployeeFull" parameterType="com.edu.seiryo.entity.Employee">
+        UPDATE employee
+        SET
+            last_name = #{lastName, jdbcType=VARCHAR},
+            email = #{email, jdbcType=VARCHAR},
+            gender = #{gender, jdbcType=NUMERIC},
+            department = #{department, jdbcType=NUMERIC},
+            birth = #{birth, jdbcType=TIMESTAMP}
+        WHERE id = #{id, jdbcType=NUMERIC}
+    </update>
+
+</mapper>
